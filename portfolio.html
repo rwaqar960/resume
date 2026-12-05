@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio — Waqar Ahmad · Senior iOS &amp; Mobile Engineer</title>
+<title>Portfolio — Waqar Ahmad · Senior Mobile &amp; AI Engineer</title>
 <meta name="description" content="Apps shipped to the App Store and Google Play by Waqar Ahmad — native Swift engines, Flutter, and healthcare mobile products. Browse screenshots, features and technical detail.">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -124,8 +124,8 @@
   <div class="wrap">
     <div class="pf-head">
       <div class="eyebrow">Portfolio · Shipped apps</div>
-      <h1>Apps I've built and shipped</h1>
-      <p>Production iOS and Android apps — native Swift engines under Flutter, and healthcare products in daily clinical use. Pick an app to see its screenshots, features and the engineering behind it.</p>
+      <h1>Apps and AI systems I've built</h1>
+      <p>Production iOS and Android apps — native Swift engines under Flutter, healthcare products in daily clinical use — and the agentic harness my team develops with. Pick one to see screenshots, features and the engineering behind it.</p>
     </div>
 
     <div class="app-switcher" role="tablist" aria-label="Apps" id="switcher"></div>
@@ -237,18 +237,127 @@ const APPS = [
     }
   },
   {
+    id: 'carecircle',
+    name: 'Care Circle',
+    short: 'Parental control',
+    tagline: 'Consent-based parental control — link a parent and child device and manage which apps the child can open.',
+    role: 'Built at CDOXS',
+    status: 'iOS in App Store review',
+    publisher: 'CDOXS Ltd',
+    icon: 'assets/img/portfolio/carecircle/icon.png',
+    stores: {
+      android: 'https://play.google.com/store/apps/details?id=com.cdoxs.carecircle'
+    },
+    facts: [
+      ['Category', 'Family safety'],
+      ['Android', 'Live on Google Play'],
+      ['iOS', 'In App Store review'],
+      ['Sign-up', 'Not required'],
+      ['Updated', 'Oct 2026']
+    ],
+    summary: 'A family-safety app that lets a parent manage app access on their child’s device. Parent and child devices pair with a one-time linking code, the parent sees the apps installed on the child’s phone, and restricted apps are blocked behind Care Circle’s own lock screen. It is built around consent: every setup and linking step asks for it, and the child’s device shows a persistent notice while monitoring is on.',
+    features: [
+      ['Parent ⇄ child linking', 'The parent generates a unique code that has to be entered by hand on the child device. A device can’t be linked automatically or silently.'],
+      ['App access control', 'The parent sees the child’s installed apps and allows or blocks each one, with search and Allowed / Blocked filters.'],
+      ['Real-time app lock', 'On Android, an AccessibilityService checks the foreground app against the parent’s rules and shows Care Circle’s lock screen over restricted apps.'],
+      ['On-device checks', 'The foreground-app check runs locally on the child device and isn’t transmitted for that purpose.'],
+      ['Nothing is deleted', 'Restricted apps stay installed. Care Circle only blocks access while a restriction is active.'],
+      ['Persistent notice', 'A persistent notification on the child’s device shows that monitoring is running.'],
+      ['Consent at every step', 'Users are told what’s happening and must consent before each setup, linking and monitoring step.'],
+      ['No account needed', 'Choose a parent or child role and go. No name, email or phone number is required.']
+    ],
+    built: [
+      'Parent/child pairing flow over a one-time linking code, with an explicit consent step at each stage.',
+      'Android app-lock engine on the AccessibilityService API: foreground-app detection, rule check and lock-screen overlay, all on the device.',
+      'Syncing the installed-app list from the child device to the parent for remote allow/block control.',
+      'Store releases: live on Google Play, with the iOS build in App Store review.'
+    ],
+    stack: ['Android', 'iOS', 'AccessibilityService API', 'Device pairing', 'Privacy by design'],
+    noShots: 'iOS build is in App Store review — screenshots will be added once it’s live.',
+    shots: {
+      android: [1, 2, 3, 4, 5, 6, 7, 8].map(n => `assets/img/portfolio/carecircle/android-${n}.png`)
+    }
+  },
+  {
     id: 'primarycare',
     name: 'PrimaryCare',
     short: 'Telemedicine',
-    tagline: 'Telemedicine consultations — shared mobile layer with MedChois and MyClinic.',
-    role: '[confirm role]',
-    draft: true,
+    tagline: 'Online healthcare consultations, part of the CDOXS telemedicine suite.',
+    role: 'Built at CDOXS',
+    status: 'Under NDA',
+    icon: null,
     stores: {},
-    facts: [['Store links', '[add]'], ['Platforms', '[add]']],
-    summary: '[Add one paragraph. Verified so far: built the shared mobile components the suite runs on — audio/video calling, chat, document detection and image filters — backed by a SignalR / microservices layer I also designed.]',
+    facts: [
+      ['Domain', 'Telemedicine'],
+      ['Organisation', 'CDOXS'],
+      ['Details', 'Under NDA']
+    ],
+    summary: 'A telemedicine product in the CDOXS healthcare suite. It runs on the shared mobile layer I built for the suite and the real-time backend I designed. Product details and screenshots are covered by an NDA.',
     features: [],
-    built: ['[add — only things you personally built]'],
+    built: [
+      'Shared mobile components the suite runs on: audio/video calling, chat, document detection and image filters, written once and reused across products.',
+      'SignalR real-time layer and microservices backend, so consultation and media services scale independently of the core API.'
+    ],
     stack: ['Flutter', 'SignalR', 'ASP.NET Core', 'Microservices'],
+    noShots: 'Under NDA. Screenshots and a walkthrough are available on request where the client permits.',
+    shots: {}
+  },
+  {
+    id: 'medchois',
+    name: 'MedChois',
+    short: 'Telemedicine',
+    tagline: 'Online healthcare consultations, part of the CDOXS telemedicine suite.',
+    role: 'Built at CDOXS',
+    status: 'Under NDA',
+    icon: null,
+    stores: {},
+    facts: [
+      ['Domain', 'Telemedicine'],
+      ['Organisation', 'CDOXS'],
+      ['Details', 'Under NDA']
+    ],
+    summary: 'A telemedicine product in the CDOXS healthcare suite, sharing the same mobile components and real-time backend as PrimaryCare. Product details and screenshots are covered by an NDA.',
+    features: [],
+    built: [
+      'Shared mobile components the suite runs on: audio/video calling, chat, document detection and image filters, written once and reused across products.',
+      'SignalR real-time layer and microservices backend, so consultation and media services scale independently of the core API.'
+    ],
+    stack: ['Flutter', 'SignalR', 'ASP.NET Core', 'Microservices'],
+    noShots: 'Under NDA. Screenshots and a walkthrough are available on request where the client permits.',
+    shots: {}
+  },
+  {
+    id: 'agentic-harness',
+    name: 'Agentic Harness',
+    short: 'AI engineering',
+    tagline: 'The agentic development harness my team builds with — plan, delegate, evaluate, review.',
+    role: 'Designer & owner',
+    status: 'Internal · CDOXS',
+    icon: null,
+    stores: {},
+    facts: [
+      ['Type', 'Internal dev tooling'],
+      ['Built on', 'Claude'],
+      ['Speed-up', 'Up to ~10x on scoped tasks'],
+      ['Adoption', 'Whole engineering team']
+    ],
+    summary: 'A harness for AI-first software delivery. A scoped orchestrator turns a goal into a plan and delegates it to sub-agents, each with a scoped job. They carry the plan to completion, evaluate the result, and review the pull request before a human reviewer sees it. I designed it, built it, and onboarded the team onto it — it is now how we work.',
+    features: [
+      ['Scoped orchestration', 'The orchestrator owns the plan; each sub-agent gets a bounded, scoped task.'],
+      ['Plan to completion', 'Sub-agents work the plan step by step until it is done, not until the first draft.'],
+      ['Built-in evaluation', 'Output is checked against the plan before it is handed on.'],
+      ['AI PR review', 'Every pull request gets an agent review pass before a human review.'],
+      ['Team onboarding', 'Rolled out across the engineering team as the default workflow.']
+    ],
+    built: [
+      'Designed the orchestrator / sub-agent architecture and the scoping rules for each agent.',
+      'Built the evaluation and PR-review stages into the loop.',
+      'Onboarded the engineering team and drove adoption of agent-powered development.',
+      'Cut delivery time on scoped engineering tasks by up to ~10x.'
+    ],
+    stack: ['Claude', 'Agentic workflows', 'Sub-agent orchestration', 'LLM evaluation', 'AI code review'],
+    note: 'Internal tool — not public. Happy to walk through the architecture on a call.',
+    noShots: 'Internal tool — no public screenshots. Architecture walkthrough available on request.',
     shots: {}
   },
   {
@@ -266,21 +375,6 @@ const APPS = [
     stack: ['Flutter'],
     shots: {}
   },
-  {
-    id: 'carecircle',
-    name: 'CareCircle',
-    short: '[category]',
-    tagline: '[add tagline]',
-    role: '[confirm role]',
-    draft: true,
-    stores: {},
-    facts: [['Store links', '[add]']],
-    summary: '[Add one paragraph — CareCircle is not in the resume yet.]',
-    features: [],
-    built: ['[add]'],
-    stack: [],
-    shots: {}
-  }
 ];
 
 const showDraft = new URLSearchParams(location.search).has('draft');
@@ -319,6 +413,7 @@ function renderDetail() {
 
   const badges = [
     (a.stores.ios || a.stores.android) ? '<span class="badge live">● Live</span>' : '',
+    a.status ? `<span class="badge">${esc(a.status)}</span>` : '',
     a.stores.ios ? '<span class="badge">iOS</span>' : '',
     a.stores.android ? '<span class="badge">Android</span>' : '',
     a.role ? `<span class="badge">${esc(a.role)}</span>` : ''
@@ -360,7 +455,7 @@ function renderDetail() {
 
 function renderShots(a) {
   const list = (a.shots[platform] || []).map(norm);
-  if (!list.length) return '<div class="no-shots">Screenshots coming soon.</div>';
+  if (!list.length) return `<div class="no-shots">${esc(a.noShots || 'Screenshots coming soon.')}</div>`;
   return `<div class="shots" tabindex="0" aria-label="${esc(a.name)} ${platform === 'ios' ? 'iOS' : 'Android'} screenshots">
       ${list.map((s, i) => `<button class="shot-btn ${s.wide ? 'wide' : ''}" data-i="${i}" aria-label="Open screenshot ${i + 1} of ${list.length}"><img src="${esc(s.src)}" alt="${esc(a.name)} ${platform === 'ios' ? 'iOS' : 'Android'} screenshot ${i + 1}" loading="lazy"></button>`).join('')}
     </div>
