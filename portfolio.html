@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Waqar Ahmad · Senior iOS &amp; Mobile Engineer</title>
+<meta name="description" content="Apps shipped to the App Store and Google Play by Waqar Ahmad — native Swift engines, Flutter, and healthcare mobile products. Browse screenshots, features and technical detail.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .pf-page { padding: 130px 0 90px; }
+  .pf-head { margin-bottom: 36px; }
+  .pf-head .eyebrow { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-2); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+  .pf-head h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin-bottom: 12px; }
+  .pf-head p { color: var(--text-dim); max-width: 680px; }
+
+  /* App switcher */
+  .app-switcher { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 14px; margin-bottom: 26px; scroll-snap-type: x proximity; }
+  .app-pick {
+    flex: 0 0 auto; display: flex; align-items: center; gap: 12px; text-align: left;
+    padding: 10px 18px 10px 10px; border-radius: 16px; border: 1px solid var(--border);
+    background: var(--surface); scroll-snap-align: start; transition: border-color .2s, background .2s, transform .2s;
+  }
+  .app-pick:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+  .app-pick[aria-selected="true"] { border-color: var(--accent-2); background: rgba(34, 211, 238, 0.08); }
+  .app-pick:focus-visible, .shot-btn:focus-visible, .seg button:focus-visible, .lb-btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+  .app-pick .ico { width: 44px; height: 44px; border-radius: 11px; background: var(--surface-strong); display: grid; place-items: center; overflow: hidden; font-family: var(--font-heading); font-weight: 700; color: var(--accent-2); flex: none; }
+  .app-pick .ico img { width: 100%; height: 100%; object-fit: cover; }
+  .app-pick .nm { font-weight: 600; font-size: 0.95rem; display: block; }
+  .app-pick .sub { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-faint); display: block; }
+
+  /* Detail */
+  .app-detail { padding: 34px; }
+  .detail-top { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-bottom: 22px; }
+  .detail-top .ico { width: 84px; height: 84px; border-radius: 20px; overflow: hidden; background: var(--surface-strong); display: grid; place-items: center; font-family: var(--font-heading); font-size: 1.8rem; font-weight: 700; color: var(--accent-2); flex: none; }
+  .detail-top .ico img { width: 100%; height: 100%; object-fit: cover; }
+  .detail-top h2 { font-size: 1.7rem; line-height: 1.2; }
+  .detail-top .tagline { color: var(--text-dim); font-size: 0.95rem; margin-top: 4px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .badge { font-family: var(--font-mono); font-size: 0.72rem; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-strong); color: var(--text-dim); }
+  .badge.live { color: var(--accent-3); border-color: rgba(52, 211, 153, .45); }
+  .store-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 26px; }
+
+  .detail-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 34px; align-items: start; }
+  @media (max-width: 880px) { .detail-grid { grid-template-columns: 1fr; } .app-detail { padding: 22px; } }
+
+  .block { margin-bottom: 26px; }
+  .block h3 { font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: .07em; color: var(--accent); margin-bottom: 12px; }
+  .block p { color: var(--text-dim); font-size: 0.95rem; }
+  .block ul { display: flex; flex-direction: column; gap: 8px; }
+  .block li { color: var(--text-dim); font-size: 0.93rem; padding-left: 20px; position: relative; }
+  .block li::before { content: '→'; position: absolute; left: 0; color: var(--accent-2); }
+  .block .note { font-size: 0.8rem; color: var(--text-faint); margin-top: 10px; font-style: italic; }
+
+  /* Feature chips (interactive) */
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .feature { text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); transition: border-color .2s, background .2s; }
+  .feature:hover, .feature[aria-expanded="true"] { border-color: var(--accent-2); background: rgba(34, 211, 238, .07); }
+  .feature .t { font-weight: 600; font-size: 0.9rem; display: flex; justify-content: space-between; gap: 8px; }
+  .feature .t::after { content: '+'; color: var(--accent-2); font-family: var(--font-mono); }
+  .feature[aria-expanded="true"] .t::after { content: '–'; }
+  .feature .d { display: none; color: var(--text-dim); font-size: 0.84rem; margin-top: 6px; }
+  .feature[aria-expanded="true"] .d { display: block; }
+
+  /* Screenshot stage */
+  .stage { position: sticky; top: 96px; }
+  @media (max-width: 880px) { .stage { position: static; } }
+  .seg { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 999px; padding: 3px; margin-bottom: 16px; background: var(--surface); }
+  .seg button { font-family: var(--font-mono); font-size: 0.78rem; padding: 6px 16px; border-radius: 999px; color: var(--text-dim); }
+  .seg button[aria-pressed="true"] { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: #050608; font-weight: 600; }
+  .seg button:disabled { opacity: .35; cursor: not-allowed; }
+  .shots { display: flex; gap: 14px; overflow-x: auto; padding: 4px 2px 14px; scroll-snap-type: x mandatory; }
+  .shot-btn { flex: 0 0 auto; scroll-snap-align: start; border-radius: 22px; border: 1px solid var(--border-strong); overflow: hidden; background: #000; transition: transform .2s, border-color .2s; }
+  .shot-btn:hover { transform: translateY(-3px); border-color: var(--accent-2); }
+  .shot-btn img { height: 440px; width: auto; display: block; }
+  .shot-btn.wide img { height: 300px; }
+  .shots-hint { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-faint); }
+  .no-shots { padding: 40px 20px; text-align: center; color: var(--text-faint); border: 1px dashed var(--border-strong); border-radius: 16px; }
+
+  .fact-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 26px; }
+  .fact { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+  .fact .k { font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-faint); text-transform: uppercase; letter-spacing: .06em; }
+  .fact .v { font-size: 0.92rem; font-weight: 600; margin-top: 2px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .draft-banner { margin-bottom: 18px; padding: 10px 14px; border: 1px dashed var(--accent-3); border-radius: 10px; color: var(--accent-3); font-size: 0.85rem; }
+
+  /* Lightbox */
+  .lb { position: fixed; inset: 0; z-index: 100; background: rgba(3, 4, 8, .92); display: none; align-items: center; justify-content: center; padding: 24px; }
+  .lb.open { display: flex; }
+  .lb img { max-height: 88vh; max-width: min(92vw, 1000px); border-radius: 16px; }
+  .lb-btn { position: absolute; width: 46px; height: 46px; border-radius: 50%; background: var(--surface-strong); border: 1px solid var(--border-strong); font-size: 1.3rem; display: grid; place-items: center; }
+  .lb-btn:hover { border-color: var(--accent-2); }
+  .lb-close { top: 18px; right: 18px; }
+  .lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+  .lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
+  .lb-count { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); font-family: var(--font-mono); font-size: .78rem; color: var(--text-dim); }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<div class="aurora-bg"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+
+<header>
+  <nav class="wrap">
+    <a href="index.html" class="logo">waqar<span>.dev</span></a>
+    <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+    <div class="nav-links">
+      <a href="index.html#about">About</a>
+      <a href="index.html#experience">Experience</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="https://github.com/rwaqar960" target="_blank" rel="noopener">GitHub</a>
+      <a href="resume-mobile.html" class="btn solid">Resume</a>
+    </div>
+  </nav>
+</header>
+
+<main class="pf-page">
+  <div class="wrap">
+    <div class="pf-head">
+      <div class="eyebrow">Portfolio · Shipped apps</div>
+      <h1>Apps I've built and shipped</h1>
+      <p>Production iOS and Android apps — native Swift engines under Flutter, and healthcare products in daily clinical use. Pick an app to see its screenshots, features and the engineering behind it.</p>
+    </div>
+
+    <div class="app-switcher" role="tablist" aria-label="Apps" id="switcher"></div>
+    <div id="detail" class="app-detail glass" role="tabpanel" aria-live="polite"></div>
+  </div>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous screenshot">‹</button>
+  <img id="lbImg" alt="">
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next screenshot">›</button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
+
+<footer>
+  <div class="wrap">&copy; <span id="year"></span> Waqar Ahmad. App names and logos belong to their respective owners. Screenshots are from the public App Store and Google Play listings.</div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script>
+/* ------------------------------------------------------------------
+   App data. Everything here comes from the public store listings or
+   the resume. Entries with draft:true are hidden unless the URL has
+   ?draft=1 — fill in the [bracketed] fields before un-drafting them.
+------------------------------------------------------------------- */
+const APPS = [
+  {
+    id: 'scanleap',
+    name: 'ScanLeap',
+    short: 'PDF scanner',
+    tagline: 'Document scanner and PDF converter — native Swift and Kotlin engines under a Flutter shell.',
+    role: 'Sole developer',
+    publisher: 'CDOXS (Private) Limited',
+    icon: 'assets/img/portfolio/scanleap/icon.jpg',
+    stores: {
+      ios: 'https://apps.apple.com/ph/app/scanleap-pdf-scanner-app/id6790103981',
+      android: 'https://play.google.com/store/apps/details?id=com.scanner.scanleap.scanleap_flutter'
+    },
+    facts: [
+      ['Category', 'Productivity'],
+      ['Price', 'Free + Plus subscription'],
+      ['iOS', '15.1 or later'],
+      ['Languages', 'EN · AR · FR · IT · PT'],
+      ['Release', '2.0 redesign shipped']
+    ],
+    summary: 'A document scanner I built end to end. After no existing Flutter plugin met the accuracy bar, I wrote the capture and filter engines natively — Swift on iOS, Kotlin on Android — behind a single Dart interface. The result is the same scanning quality on both platforms from one shared app codebase.',
+    features: [
+      ['Auto-capture', 'Detects page edges and captures automatically; single page or batch scans of up to 30 pages.'],
+      ['Perspective correction', 'Flattens skewed shots into a clean, rectangular page — written natively on both platforms.'],
+      ['Five image filters', 'Magic, Enhance, No Shadows, Grayscale and B&W.'],
+      ['File conversion', 'Image ⇄ PDF, plus Word (DOC/DOCX) and PowerPoint (PPT/PPTX) to PDF.'],
+      ['PDF tools', 'Merge, split and edit PDFs.'],
+      ['Private Vault', 'iCloud-backed vault protected by PIN and biometric access.'],
+      ['On-device OCR', 'Text recognition runs on the device.'],
+      ['Sign in', 'Sign in with Apple and Google.'],
+      ['Freemium', 'Rewarded ads on the free tier; ScanLeap Plus (monthly / yearly) removes ads.']
+    ],
+    built: [
+      'Capture and filter engines written natively in Swift (iOS) and Kotlin (Android) behind one Dart interface — edge detection, perspective correction, image filtering.',
+      'On-device OCR and AES-256 encryption at rest.',
+      'Both store releases: App Store and Google Play, iterated through a 2.0 redesign.',
+      'Flutter app architecture, in-app subscription flow and rewarded-ad monetisation.'
+    ],
+    stack: ['Flutter', 'Dart', 'Swift', 'Kotlin', 'On-device OCR', 'AES-256', 'In-app purchases'],
+    shots: {
+      ios: [1, 2, 3, 4, 5, 6].map(n => `assets/img/portfolio/scanleap/ios-${n}.jpg`)
+        .concat([7, 8, 9, 10, 11].map(n => ({ src: `assets/img/portfolio/scanleap/ios-ipad-${n}.jpg`, wide: true }))),
+      android: [1, 2, 3, 4, 5, 6].map(n => `assets/img/portfolio/scanleap/android-${n}.jpg`)
+    }
+  },
+  {
+    id: 'clinixsummary',
+    name: 'ClinixSummary',
+    short: 'Clinical AI notes',
+    tagline: 'AI-assisted clinical documentation — dictate a consult, review and sign off the summary.',
+    role: 'Mobile owner (Flutter app + companion native apps)',
+    publisher: 'Gacrux Advanced Technologies in Medicine Ltd (client)',
+    icon: null,
+    stores: {
+      ios: 'https://apps.apple.com/us/app/clinixsummary/id6740857768'
+    },
+    facts: [
+      ['Category', 'Medical'],
+      ['Price', 'Free'],
+      ['iOS', '15.1 or later'],
+      ['In use by', '100+ clinicians'],
+      ['Impact', '~70% less documentation time']
+    ],
+    summary: 'A clinical documentation product for clinicians and healthcare professionals. I owned the mobile side end to end: audio capture in the app, the clinician review-and-sign-off experience, and the wiring to a transcription and clinical-extraction pipeline — then built companion native Android and iOS apps so clinicians can work away from a desk.',
+    features: [
+      ['Dictate to summary', 'Turns dictated notes into specialist-level medical summaries.'],
+      ['Review & sign-off', 'Clinicians review, edit and sign off before anything is final.'],
+      ['ICD-10 coding', 'Coding support, as described on the store listing.'],
+      ['Referral letters', 'Automated referral letters, as described on the store listing.'],
+      ['Consent-first capture', 'The app prompts clinicians to confirm consent before a session starts.']
+    ],
+    built: [
+      'In-app audio capture in Flutter, through to the clinician review-and-sign-off UI.',
+      'Integration with the transcription and clinical-extraction pipeline.',
+      'Companion native Android and iOS apps extending the product beyond the desk.',
+      'In active use by 100+ clinicians; ~70% reduction in documentation time per product analytics.'
+    ],
+    stack: ['Flutter', 'Dart', 'Swift', 'Kotlin', 'Audio capture', 'LLM pipeline integration', 'Healthcare'],
+    note: 'Client product. Published under the client’s App Store account; shown with their listing screenshots.',
+    shots: {
+      ios: [1, 2, 3, 4].map(n => `assets/img/portfolio/clinixsummary/ios-${n}.jpg`)
+        .concat([5, 6].map(n => ({ src: `assets/img/portfolio/clinixsummary/ios-${n}.jpg`, wide: true })))
+    }
+  },
+  {
+    id: 'primarycare',
+    name: 'PrimaryCare',
+    short: 'Telemedicine',
+    tagline: 'Telemedicine consultations — shared mobile layer with MedChois and MyClinic.',
+    role: '[confirm role]',
+    draft: true,
+    stores: {},
+    facts: [['Store links', '[add]'], ['Platforms', '[add]']],
+    summary: '[Add one paragraph. Verified so far: built the shared mobile components the suite runs on — audio/video calling, chat, document detection and image filters — backed by a SignalR / microservices layer I also designed.]',
+    features: [],
+    built: ['[add — only things you personally built]'],
+    stack: ['Flutter', 'SignalR', 'ASP.NET Core', 'Microservices'],
+    shots: {}
+  },
+  {
+    id: 'myclinic',
+    name: 'MyClinic',
+    short: 'Telemedicine',
+    tagline: '[add tagline]',
+    role: '[confirm role]',
+    draft: true,
+    stores: {},
+    facts: [['Store links', '[add]']],
+    summary: '[Add one paragraph.]',
+    features: [],
+    built: ['[add]'],
+    stack: ['Flutter'],
+    shots: {}
+  },
+  {
+    id: 'carecircle',
+    name: 'CareCircle',
+    short: '[category]',
+    tagline: '[add tagline]',
+    role: '[confirm role]',
+    draft: true,
+    stores: {},
+    facts: [['Store links', '[add]']],
+    summary: '[Add one paragraph — CareCircle is not in the resume yet.]',
+    features: [],
+    built: ['[add]'],
+    stack: [],
+    shots: {}
+  }
+];
+
+const showDraft = new URLSearchParams(location.search).has('draft');
+const apps = APPS.filter(a => showDraft || !a.draft);
+
+/* ---------- tiny helpers (all data above is static, but escape anyway) ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = s => typeof s === 'string' ? { src: s, wide: false } : s;
+
+const switcher = document.getElementById('switcher');
+const detail = document.getElementById('detail');
+let current = null, platform = 'ios';
+
+function iconHtml(a) {
+  return a.icon ? `<img src="${esc(a.icon)}" alt="" loading="lazy">` : esc(a.name.slice(0, 1));
+}
+
+function renderSwitcher() {
+  switcher.innerHTML = apps.map(a => `
+    <button class="app-pick" role="tab" id="tab-${a.id}" aria-selected="${a.id === current}" data-id="${a.id}">
+      <span class="ico">${iconHtml(a)}</span>
+      <span><span class="nm">${esc(a.name)}</span><span class="sub">${esc(a.short)}</span></span>
+    </button>`).join('');
+}
+
+function renderDetail() {
+  const a = apps.find(x => x.id === current);
+  const hasIos = (a.shots.ios || []).length, hasAnd = (a.shots.android || []).length;
+  if (platform === 'ios' && !hasIos && hasAnd) platform = 'android';
+  if (platform === 'android' && !hasAnd && hasIos) platform = 'ios';
+
+  const storeBtns = [
+    a.stores.ios ? `<a class="btn solid" href="${esc(a.stores.ios)}" target="_blank" rel="noopener"> App Store ↗</a>` : '',
+    a.stores.android ? `<a class="btn" href="${esc(a.stores.android)}" target="_blank" rel="noopener"> Google Play ↗</a>` : ''
+  ].join('');
+
+  const badges = [
+    (a.stores.ios || a.stores.android) ? '<span class="badge live">● Live</span>' : '',
+    a.stores.ios ? '<span class="badge">iOS</span>' : '',
+    a.stores.android ? '<span class="badge">Android</span>' : '',
+    a.role ? `<span class="badge">${esc(a.role)}</span>` : ''
+  ].join('');
+
+  detail.setAttribute('aria-labelledby', 'tab-' + a.id);
+  detail.innerHTML = `
+    ${a.draft ? '<div class="draft-banner">Draft entry — fill in the [bracketed] fields before publishing. Hidden on the live page.</div>' : ''}
+    <div class="detail-top">
+      <div class="ico">${iconHtml(a)}</div>
+      <div>
+        <h2>${esc(a.name)}</h2>
+        <div class="tagline">${esc(a.tagline)}</div>
+        <div class="badges">${badges}</div>
+      </div>
+    </div>
+    ${storeBtns ? `<div class="store-links">${storeBtns}</div>` : ''}
+    <div class="fact-row">${a.facts.map(([k, v]) => `<div class="fact"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div></div>`).join('')}</div>
+
+    <div class="detail-grid">
+      <div>
+        <div class="block"><h3>Overview</h3><p>${esc(a.summary)}</p>${a.publisher ? `<p class="note">Publisher: ${esc(a.publisher)}</p>` : ''}</div>
+        ${a.features.length ? `<div class="block"><h3>Features <span style="text-transform:none;letter-spacing:0;color:var(--text-faint)">· tap to expand</span></h3>
+          <div class="feature-grid">${a.features.map(([t, d]) => `<button class="feature" aria-expanded="false"><span class="t">${esc(t)}</span><span class="d">${esc(d)}</span></button>`).join('')}</div></div>` : ''}
+        <div class="block"><h3>What I built</h3><ul>${a.built.map(b => `<li>${esc(b)}</li>`).join('')}</ul></div>
+        ${a.stack.length ? `<div class="block"><h3>Tech</h3><div class="chips">${a.stack.map(s => `<span class="chip">${esc(s)}</span>`).join('')}</div></div>` : ''}
+        ${a.note ? `<p class="note" style="color:var(--text-faint);font-size:.8rem;font-style:italic">${esc(a.note)}</p>` : ''}
+      </div>
+
+      <div class="stage">
+        <div class="seg" role="group" aria-label="Platform">
+          <button data-p="ios" aria-pressed="${platform === 'ios'}" ${hasIos ? '' : 'disabled'}>iOS</button>
+          <button data-p="android" aria-pressed="${platform === 'android'}" ${hasAnd ? '' : 'disabled'}>Android</button>
+        </div>
+        ${renderShots(a)}
+      </div>
+    </div>`;
+}
+
+function renderShots(a) {
+  const list = (a.shots[platform] || []).map(norm);
+  if (!list.length) return '<div class="no-shots">Screenshots coming soon.</div>';
+  return `<div class="shots" tabindex="0" aria-label="${esc(a.name)} ${platform === 'ios' ? 'iOS' : 'Android'} screenshots">
+      ${list.map((s, i) => `<button class="shot-btn ${s.wide ? 'wide' : ''}" data-i="${i}" aria-label="Open screenshot ${i + 1} of ${list.length}"><img src="${esc(s.src)}" alt="${esc(a.name)} ${platform === 'ios' ? 'iOS' : 'Android'} screenshot ${i + 1}" loading="lazy"></button>`).join('')}
+    </div>
+    <div class="shots-hint">Scroll sideways · tap a screenshot to enlarge</div>`;
+}
+
+function select(id) {
+  current = id;
+  try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  renderSwitcher();
+  renderDetail();
+}
+
+/* ---------- events ---------- */
+switcher.addEventListener('click', e => {
+  const b = e.target.closest('.app-pick');
+  if (b) select(b.dataset.id);
+});
+
+detail.addEventListener('click', e => {
+  const f = e.target.closest('.feature');
+  if (f) { f.setAttribute('aria-expanded', f.getAttribute('aria-expanded') !== 'true'); return; }
+  const seg = e.target.closest('.seg button');
+  if (seg && !seg.disabled) { platform = seg.dataset.p; renderDetail(); return; }
+  const shot = e.target.closest('.shot-btn');
+  if (shot) openLb(+shot.dataset.i);
+});
+
+/* ---------- lightbox ---------- */
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCount = document.getElementById('lbCount');
+let lbIdx = 0, lbList = [], lastFocus = null;
+
+function lbShow() {
+  const s = lbList[lbIdx];
+  lbImg.src = s.src;
+  lbImg.alt = `${apps.find(x => x.id === current).name} screenshot ${lbIdx + 1}`;
+  lbCount.textContent = `${lbIdx + 1} / ${lbList.length}`;
+}
+function openLb(i) {
+  lbList = (apps.find(x => x.id === current).shots[platform] || []).map(norm);
+  lbIdx = i; lastFocus = document.activeElement;
+  lbShow(); lb.classList.add('open');
+  document.getElementById('lbClose').focus();
+}
+function closeLb() { lb.classList.remove('open'); lbImg.removeAttribute('src'); if (lastFocus) lastFocus.focus(); }
+const step = d => { lbIdx = (lbIdx + d + lbList.length) % lbList.length; lbShow(); };
+
+document.getElementById('lbClose').onclick = closeLb;
+document.getElementById('lbPrev').onclick = () => step(-1);
+document.getElementById('lbNext').onclick = () => step(1);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLb();
+  else if (e.key === 'ArrowLeft') step(-1);
+  else if (e.key === 'ArrowRight') step(1);
+});
+
+/* ---------- init ---------- */
+const hash = location.hash.slice(1);
+select(apps.some(a => a.id === hash) ? hash : apps[0].id);
+</script>
+</body>
+</html>
